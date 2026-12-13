@@ -3,15 +3,43 @@ import ReactDOM from "react-dom/client";
 
 import { Header } from "./components/Header";
 import Body from "./components/Body";
-
-const AppLayout = () => {
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import About from "./components/About";
+import Error from "./components/Error";
+import RestaurentMenu from "./components/RestaurentMenu";
+const AppLayout = ({ children }) => {
   return (
     <div id="app">
       <Header />
-      <Body />
+      {children || <Outlet />}
     </div>
   );
 };
 
+const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    errorElement: (
+      <AppLayout>
+        <Error />
+      </AppLayout>
+    ),
+    children: [
+      {
+        path: "",
+        element: <Body />,
+      },
+      {
+        path: "about",
+        element: <About />,
+      },
+      {
+        path: "restaurents/:resId",
+        element: <RestaurentMenu />,
+      },
+    ],
+  },
+]);
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<AppLayout />); // when we render the object is converted into HTML
+root.render(<RouterProvider router={appRouter} />); // when we render the object is converted into HTML
