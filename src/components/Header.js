@@ -1,17 +1,26 @@
-import logo from "../../assets/images/logo.jpg";
-import { useState } from "react";
+// import logo from "../../assets/images/logo.jpg";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 export const Header = () => {
   const [btnNameReact, setBtnNameReact] = useState("Login");
   console.log("Header called");
+  useEffect(() => {
+    console.log("useEffect called in header");
+  }, []);
+
   return (
     <div className="head">
       <div className="logo">
-        <img src={logo} alt="logo" />
+        <img src="/assets/images/logo.jpg" alt="logo" />
       </div>
       <div className="nav-items">
         <ul>
-          <li>Home</li>
-          <li>About Us</li>
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/about">About Us</Link>
+          </li>
           <li>Cart</li>
           <button
             className="login"

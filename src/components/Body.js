@@ -2,6 +2,7 @@ import Card from "./Card";
 // import { resList } from "../utils/mockData";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
 const Body = () => {
   // Local state variable - superpowerful  variable
   const restaurents = useState([]);
@@ -12,7 +13,7 @@ const Body = () => {
   useEffect(() => {
     fetchData();
   }, []);
-  console.log("body render");
+
   const fetchData = async () => {
     try {
       const response = await fetch(
@@ -21,9 +22,9 @@ const Body = () => {
       const json = await response.json();
 
       const restaurantData =
-        json.data.data.cards[1]?.card?.card?.gridElements?.infoWithStyle
+        json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
           ?.restaurants;
-      console.log(restaurantData);
+
       setListOfRestaurents(restaurantData);
       setFilteredRestaurents(restaurantData);
     } catch (error) {
@@ -83,8 +84,13 @@ const Body = () => {
         </button>
       </div>
       <div className="card-container">
-        {filteredRestaurents.map((restaurent, index) => (
-          <Card resData={restaurent} key={index} />
+        {filteredRestaurents.map((restaurent) => (
+          <Link
+            key={restaurent.info.id}
+            to={"/restaurents/" + restaurent.info.id}
+          >
+            <Card resData={restaurent} />
+          </Link>
         ))}
       </div>
     </div>
