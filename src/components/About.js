@@ -1,9 +1,34 @@
-const About = () => {
-  return (
-    <div className="about">
-      <h1>About us</h1>
-      <h2>This is about us page.</h2>
-    </div>
-  );
-};
+// import User from "./User";
+import UserClass from "./UserClass";
+import React from "react";
+
+class About extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  componentDidMount() {}
+  render() {
+    return (
+      <div className="about">
+        <h1>About us</h1>
+        <h2>This is about us page.</h2>
+
+        <UserClass username="amitbhardwaj080387" />
+      </div>
+    );
+  }
+}
+
 export default About;
+
+/**
+ - Parent constructor
+ -Parent render
+  -First child constructor
+  - First child render
+  <DOM updates, in batch>
+  - First child componentDidMount
+  - Second child componentDidMount
+- Parent componentdidmount
+ */
