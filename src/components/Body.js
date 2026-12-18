@@ -3,6 +3,7 @@ import Card from "./Card";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
 const Body = () => {
   // Local state variable - superpowerful  variable
   const restaurents = useState([]);
@@ -32,6 +33,10 @@ const Body = () => {
     }
   };
 
+  const onlineStatus = useOnlineStatus();
+  if (onlineStatus === false) {
+    return <h1>Looks! you are not connected to internet. </h1>;
+  }
   return listOfRestaurents.length === 0 ? (
     <Shimmer />
   ) : (

@@ -1,21 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Shimmer from "./Shimmer";
 import { useParams } from "react-router-dom";
-import { RESTAURENT_MENU_API } from "../utils/constants";
+import useRestaurentMenu from "../utils/useRestaurentMenu";
 
 const RestaurentMenu = () => {
-  useEffect(() => {
-    fetchMenu();
-  }, []);
   const { resId } = useParams();
 
-  const [resInfo, setResInfo] = useState(null);
-  const fetchMenu = async () => {
-    const data = await fetch(RESTAURENT_MENU_API + resId);
-    const restaurents = await data.json();
-
-    setResInfo(restaurents);
-  };
+  const resInfo = useRestaurentMenu(resId);
   if (resInfo === null) {
     return <Shimmer />;
   }
