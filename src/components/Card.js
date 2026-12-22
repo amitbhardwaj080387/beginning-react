@@ -4,17 +4,14 @@ const Card = (props) => {
   const { resData } = props;
   const { name, avgRating, sla, locality, cuisines, costForTwo } = resData.info;
   return (
-    <div className="card-elem">
-      <div className="img">
-        <img src={CDN_URL} alt="dish image" />
-      </div>
-      <div className="dish-name">
-        <h3 className="dis-name">{name}</h3>
-        <h4 className="cuisines">{cuisines.join(", ")}</h4>
-        <h4 className="rating">{`${avgRating} stars`} </h4>
-        <h4 className="price">{costForTwo}</h4>
-        <h4 className="delivery-time">{sla.deliveryTime} minutes</h4>
-      </div>
+    <div className="m-4 p-4 w-[200px] bg-[#f0f0f0] hover:bg-gray-400 rounded-lg">
+      <img src={CDN_URL} alt="dish image" className="rounded-lg" />
+
+      <h3 className="font-bold">{name}</h3>
+      <h4 className="cuisines">{cuisines.join(", ")}</h4>
+      <h4 className="rating">{`${avgRating} stars`} </h4>
+      <h4 className="price">{costForTwo}</h4>
+      <h4 className="delivery-time">{sla.deliveryTime} minutes</h4>
     </div>
   );
 };
