@@ -1,8 +1,10 @@
 // import logo from "../../assets/images/logo.jpg";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 export const Header = () => {
+  const { loggedInUser } = useContext(UserContext);
   const [btnNameReact, setBtnNameReact] = useState("Login");
   console.log("Header called");
   useEffect(() => {
@@ -37,6 +39,7 @@ export const Header = () => {
           >
             {btnNameReact}
           </button>
+          <li className="px-4 font-bold">{loggedInUser}</li>
         </ul>
       </div>
     </div>
