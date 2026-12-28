@@ -1,13 +1,14 @@
-import Card from "./Card";
+import Card, { withPromotedLabel } from "./Card";
 // import { resList } from "../utils/mockData";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 const Body = () => {
   // Local state variable - superpowerful  variable
   const restaurents = useState([]);
-
+  const { loggedInUser, setUserName } = useContext(UserContext);
   const [listOfRestaurents, setListOfRestaurents] = restaurents;
   const [searchText, setSearchText] = useState("");
   const [filteredRestaurents, setFilteredRestaurents] = useState([]);
@@ -15,6 +16,7 @@ const Body = () => {
     fetchData();
   }, []);
 
+  const CardPromoted = withPromotedLabel(Card);
   const fetchData = async () => {
     try {
       const response = await fetch(
@@ -90,6 +92,14 @@ const Body = () => {
             Top Rated Restaurents
           </button>
         </div>
+        <div className="search p-4 flex items-center">
+          <label>Username: </label>
+          <input
+            className="border border-black p-2"
+            value={loggedInUser}
+            onChange={(e) => setUserName(e.target.value)}
+          />
+        </div>
       </div>
       <div className="flex flex-wrap">
         {filteredRestaurents.map((restaurent) => (
@@ -97,7 +107,14 @@ const Body = () => {
             key={restaurent.info.id}
             to={"/restaurents/" + restaurent.info.id}
           >
-            <Card resData={restaurent} />
+            {
+              /**if retaurent is promoted then add a promoted label to it */
+              restaurent?.info?.promoted ? (
+                <CardPromoted resData={restaurent} />
+              ) : (
+                <Card resData={restaurent} />
+              )
+            }
           </Link>
         ))}
       </div>
